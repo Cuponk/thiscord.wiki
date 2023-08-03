@@ -4,4 +4,4 @@ Welcome to the thiscord wiki!
 
 # Thiscord Design Documents
 
-- [Feature List]()
+- [Feature List](https://github.com/Cuponk/thiscord/wiki/Feature-List)
