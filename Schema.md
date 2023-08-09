@@ -29,16 +29,15 @@
 |`id`|bigint|not null, primary key|
 |`body`|string|not null|
 |`author_id`|integer|not null, indexed, foreign key|
-|`server_id`|integer|not null, indexed, foreign key|
+|`container_type`|string|not null, indexed|
 |`created_at`|datetime|not null|
 |`updated_at`|datetime|not null|
 
 - `author_id` references `users`
 - index on `author_id`
-- `server_id` references `server`
-- index on `server_id`
+- index on `container_type`
 - `belongs_to :author`
-- `belongs_to :server`
+
 
 ---
 
@@ -57,5 +56,26 @@
 - index on `[:user_id, :message_id], unique: true`
 - `has_many :users`
 - `has_many :messages`
+
+---
+
+### `directms`
+
+| **column_name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | bigint        | not null, primary key          |
+| `owner_id`      | integer       | not null, indexed, foreign key |
+| `friend_id`     | integer       | not null, indexed, foreign key |
+| `message_id`    | integer       | not null, indexed, foreign key |
+| `created_at`    | datetime      | not null                       |
+| `updated_at`    | datetime      | not null                       |
+
+- `friend_id` references `user`
+- `owner_id` references `user`
+- `message_id` references `message`
+- `belongs_to :user`
+- `has_many :messages`
+- `has_one :friend`
+
 
 
