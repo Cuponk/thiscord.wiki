@@ -1,0 +1,14 @@
+- `/`
+    - `Splash`
+- `/login`
+    - `UserForm`
+- `/signup`
+    - `UserForm`
+- `/server`
+    - `ServerIndex`
+- `/users/:userId`
+    - `Profile
+- `/message/:userId`
+    - `MessageForm`
+- `/friends`
+    - `FriendIndex`
