@@ -7,8 +7,8 @@
 - `/server`
     - `ServerIndex`
 - `/users/:userId`
-    - `Profile
-- `/message/:userId`
-    - `MessageForm`
+    - `Profile`
+- `/directM/:userId`
+    - `directMform`
 - `/friends`
     - `FriendIndex`
