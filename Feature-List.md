@@ -6,17 +6,17 @@ Thiscord is a Discord clone where users can connect to a server and chat with ea
   - Users can sign up, sign in, log out
   - Users can't use any features without logging in
 
-### 3. Server Chat (08/12, 2 days)
-  - Users can send messages to the server chat
-  - Users can edit or delete their own existing messages
+### 3. Basic Server/Channels (08/12, 2 days)
+  - Users can create basic text Channels in a basic server 
+  - Users can delete channels they created in their servers
 
-### 4. Direct Message (08/14, 1 day)
-  - Users can message other users directly rather than sending a message to a whole server
+### 4. Servers (08/14, 1 day)
+  - Users can create servers in which they can create multiple channels
 
-### 5. Profile (08/15, 1 day)
-  - Users have a public profile of their own friends and message history
+### 5. Messages (08/15, 1 day)
+  - Users can send messages in the specified channel
 
-### 6. Search in server (08/16, 1 day)
-  - Users can search for other users or messages through text
+### 6. Direct Messages(08/16, 1 day)
+ - Users can message other users directly rather than sending a message to a whole server
 
 ### 7. Production README (08/17, 0.5 days)
