@@ -1,5 +1,7 @@
 Welcome to the thiscord wiki!
 
+Thiscord is a discord clone written in React and Rails!
+
 
 
 # Thiscord Design Documents
