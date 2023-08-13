@@ -22,7 +22,16 @@
 
 - `GET /api/server` - returns the server
 
-### `directM`
+### `message`
 
-- `GET /api/directM/:userId` - returns direct message
-- `DELETE /api/directM/:userId` - deletes direct message
+- `POST /api/message` - send a message
+- `DELETE /api/message/:message_id` - delete a message
+
+### `channels`
+
+channels
+
+- `GET /api/channels/:channel_id` - returns a channel
+- `POST /api/channels` - create a channel
+- `DELETE /api/channels/:channel_id` - delete a channel
+
