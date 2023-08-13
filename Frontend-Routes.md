@@ -4,11 +4,7 @@
     - `UserForm`
 - `/signup`
     - `UserForm`
-- `/server`
-    - `ServerIndex`
 - `/users/:userId`
     - `Profile`
-- `/directM/:userId`
-    - `directMform`
-- `/friends`
-    - `FriendIndex`
+- `/channels/:serverId/:channelId`
+    - `Channel` in server or dm list
