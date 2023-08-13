@@ -13,12 +13,8 @@
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
 
-- index on `username, unique: true`
-- index on `email, unique: true`
-- index on `session_token, unique: true`
-- `has_many :friends references user`
-- `has_many :message`
-- `belongs_to :server`
+- `has_many :messages`
+- `has_many :servers and channels through :memberships`
 
 ---
 
@@ -29,15 +25,13 @@
 |`id`|bigint|not null, primary key|
 |`body`|string|not null|
 |`author_id`|integer|not null, indexed, foreign key|
-|`container_type`|string|not null, indexed|
+|`channel_id`|bigint|not null, indexed, foreign_key|
 |`created_at`|datetime|not null|
 |`updated_at`|datetime|not null|
 
 - `author_id` references `users`
-- index on `author_id`
-- index on `container_type`
-- `belongs_to :author`
-
+- `belongs_to :channel`
+- `belongs_to :author references users`
 
 ---
 
@@ -59,23 +53,33 @@
 
 ---
 
-### `directms`
+### `memberships`
 
-| **column_name** | **data type** | **details**                    |
+| **column name** | **data type** | **description**                |
 |-----------------|---------------|--------------------------------|
-| `id`            | bigint        | not null, primary key          |
-| `owner_id`      | integer       | not null, indexed, foreign key |
-| `friend_id`     | integer       | not null, indexed, foreign key |
-| `message_id`    | integer       | not null, indexed, foreign key |
+| `id`              | bigint        | not null, primary_key          |
+| `user_id`         | bigint        | not null, indexed, foreign_key |
+| `membershipable`  | references    | not null, `polymorphic: true`  |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
-- `friend_id` references `user`
-- `owner_id` references `user`
-- `message_id` references `message`
 - `belongs_to :user`
+- `belongs_to :channel`
+
+---
+
+### `channels`
+
+| **column name** | **data type** | **description**       |
+|-----------------|---------------|-----------------------|
+| `id`              | bigint        | not null, primary_key |
+| `title`           | string        |                       |
+| `owner_id`        | bigint        |                       |
+| `server_id`       | bigint        |                       |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+
 - `has_many :messages`
-- `has_one :friend`
-
-
+- `belongs_to :server (optional)`
+- `belongs to :owner (optional) reference to :user_id`
 
